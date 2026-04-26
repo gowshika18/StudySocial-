@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Student profile data including gamification stats",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "streak": { "type": "number" },
+        "badges": { "type": "array" },
+        "learningStyle": { "type": "string", "enum": ["Visual", "Auditory", "Kinesthetic", "Reading/Writing"] },
+        "subjects": { "type": "array" },
+        "bio": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Group": {
+      "title": "Study Group",
+      "description": "Information about a study group",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "subject": { "type": "string" },
+        "members": { "type": "array" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "isPrivate": { "type": "boolean" }
+      },
+      "required": ["name", "subject", "members"]
+    },
+    "Message": {
+      "title": "Chat Message",
+      "description": "Message in a study group chat",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "groupId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["groupId", "senderId", "text"]
+    },
+    "Assignment": {
+      "title": "Assignment",
+      "description": "Synced assignment from Canvas LMS",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "uid": { "type": "string" },
+        "courseName": { "type": "string" },
+        "title": { "type": "string" },
+        "dueDate": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["upcoming", "completed", "late"] },
+        "riskScore": { "type": "number" },
+        "canvasId": { "type": "string" }
+      },
+      "required": ["uid", "title", "dueDate"]
+    },
+    "StudySpot": {
+      "title": "Campus Study Spot",
+      "description": "Crowdsourced campus heatmap data",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "location": { "type": "object" },
+        "noiseLevel": { "type": "number" },
+        "busyLevel": { "type": "number" },
+        "hasOutlets": { "type": "boolean" },
+        "reportedBy": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "noiseLevel", "busyLevel"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Individual student profiles"
+    },
+    "/groups/{groupId}": {
+      "schema": "Group",
+      "description": "Collaborative study groups"
+    },
+    "/groups/{groupId}/messages/{messageId}": {
+      "schema": "Message",
+      "description": "Group chat history"
+    },
+    "/assignments/{assignmentId}": {
+      "schema": "Assignment",
+      "description": "Synced assignments and risk predictions"
+    },
+    "/studySpots/{spotId}": {
+      "schema": "StudySpot",
+      "description": "Real-time campus occupancy data"
+    }
+  }
+}

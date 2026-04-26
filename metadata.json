@@ -1,0 +1,13 @@
+{
+  "name": "StudySocial+",
+  "description": "Turning studying into a real-time social experience with Canvas integration, AI copilot, and collaborative focus rooms.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "real-time collaboration",
+    "AI-powered study tools",
+    "LMS integration"
+  ]
+}
